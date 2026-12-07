@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "patentcodes"
+name = "sustainability-patent-codes"
 version = "0.1.0"
 description = "Machine-readable green/clean patent classification code lists for research"
 requires-python = ">=3.9"

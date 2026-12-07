@@ -1,4 +1,4 @@
-# patent-codes-for-research
+# Sustainability Patent Codes
 
 Patent classification code lists for "green"/"clean" technologies from the research literature, in a machine-readable format (tidy CSV + `schemes.json` metadata + a small Python loader).
 
@@ -28,6 +28,7 @@ Common: `scheme, scheme_version, code, code_to, code_system, source`. ENV-TECH a
 ```bash
 pip install -e .
 ```
+The distribution is called `sustainability-patent-codes`; the Python import package is still `patentcodes`.
 ```python
 import patentcodes as pc
 js = pc.load("jee_srivastav")
@@ -48,6 +49,9 @@ pc.expand_code("F02M39-41")                 # ['F02M39', 'F02M40', 'F02M41']
 python scripts/build_envtech.py && python scripts/build_jee_srivastav.py && python scripts/build_y02.py
 pytest
 ```
+
+## Technical paper
+A LaTeX technical paper describing the code lists lives in `paper/` (`make -C paper all`; see `paper/README.md`).
 
 ## Citing
 See `CITATION.cff` (GitHub's "Cite this repository") for citing this repository. Please also cite the original paper of each scheme you use; the full source references are in `schemes.json`. Licence: MIT for the code and compilation; the underlying classifications belong to their publishers (OECD, EPO/USPTO, WIPO).
