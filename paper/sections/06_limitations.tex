@@ -1,0 +1,13 @@
+\section{Limitations}\label{sec:limitations}
+
+The following limitations are documented in the repository and apply to anyone using the code lists.
+\begin{itemize}
+  \item \textbf{Structural, not tree-based matching.} The full CPC tree is not shipped; a subgroup code covers sub-subgroups by a digit-prefix rule, which is a heuristic.
+  \item \textbf{Keyword filters.} The EPO/IEA list defines some codes only in combination with full-text queries (kept in \code{iea\_epo\_2021\_queries.csv}); a pure code match over-includes. Likewise, some Popp et al.\ hydrofracturing codes require keywords (\code{requires\_keywords}), and ENV-TECH has conditional combinations that are skipped.
+  \item \textbf{Coarse lists.} Subclass-level lists (ENV-TECH, IPC Green Inventory, parts of Jee and Srivastav) can label whole subclasses green and produce false positives.
+  \item \textbf{Vintage.} Y02 tags change between CPC releases and IPC editions change codes (e.g.\ \code{B60L11}); the repository records one status (December 2021 for Y02/Y04S) and users must record the release they use.
+  \item \textbf{Transcription.} Several lists are hand-transcribed from printed tables or taken from a secondary reproduction (Jee and Srivastav from \citet{rozendaal2024}, who lists \code{Y02P20/15} where the original refers to \code{Y02P20/151}). The published supplement should be checked before relying on them. Topic assignment in ENV-TECH was not re-verified.
+  \item \textbf{Similar-looking sources.} Aghion et al.\ (2016) and Aghion, B\'enabou, Martin and Roulet (2020/2023) are different papers with different code lists, as are the two Dechezlepr\^etre papers.
+  \item \textbf{No patent-level validation.} See Section~\ref{sec:validation}.
+  \item \textbf{Brown codes.} See Section~\ref{sec:brown}; a harmonised brown list is planned but not part of this release. \TODO{Planned brown-code extension: scope and timeline.}
+\end{itemize}

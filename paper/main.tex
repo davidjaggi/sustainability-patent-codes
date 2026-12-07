@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{3em}
+
+\title{Sustainability Patent Codes:\\ \TODO{subtitle}}
+\author{David Jaggi\thanks{ZHAW. \TODO{affiliation details, contact}} \and \TODO{coauthors}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\TODO{Abstract. Summarise: a machine-readable compilation of patent classification code lists for ``green''/``clean'' (and, as comparison classes, ``grey''/``dirty'') technologies from the research literature; how they were constructed and checked; what the comparison across schemes shows; how to use them.}
+\end{abstract}
+
+\noindent\textbf{Keywords:} patents; CPC; IPC; Y02; green innovation; sustainable finance. \TODO{JEL codes}
+
+\input{sections/01_introduction}
+\input{sections/02_data}
+\input{sections/03_construction}
+\input{sections/04_validation}
+\input{sections/05_usage}
+\input{sections/06_limitations}
+\input{sections/07_reproducibility}
+
+\section*{Acknowledgements}
+\TODO{Acknowledgements and funding.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

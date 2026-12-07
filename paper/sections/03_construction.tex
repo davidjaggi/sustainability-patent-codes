@@ -1,0 +1,48 @@
+\section{Construction of the code tables}\label{sec:construction}
+
+\subsection{Common format}
+Each scheme is stored as one tidy CSV with common columns \code{scheme}, \code{scheme\_version}, \code{code}, \code{code\_to}, \code{code\_system} and \code{source}, plus scheme-specific hierarchy or category columns (e.g.\ \code{level\_1}--\code{level\_3} for ENV-TECH, \code{category}/\code{sector}/\code{subsector} for Jee and Srivastav, \code{fossil\_category} and \code{low} for the EPO/IEA list). Scheme-level metadata (source reference, systems, build script, notes) are in \code{schemes.json}. The hierarchy that each scheme ships is summarised in Table~\ref{tab:hierarchy}.
+
+\begin{table}[t]
+\centering\small
+\caption{Hierarchy columns shipped per scheme and the number of distinct nodes at each level. Source: \code{data/*/*.csv}.}\label{tab:hierarchy}
+\resizebox{\textwidth}{!}{\input{tables/hierarchy}}
+\end{table}
+
+\subsection{Code notation}
+Codes are written without spaces (\code{Y02E10/10}, \code{B60L3}). A code covers everything below it: \code{Y02B} is the whole subclass, \code{B60L3} is main group~3 only (not \code{B60L30}). CPC subgroup ranges such as \code{Y02T10/72}--\code{Y02T10/7291} are kept as a pair \code{code}/\code{code\_to} and are deliberately \emph{not} expanded numerically, because CPC sub-subgroups extend the digits of their parent. Short ranges of main groups or two-digit subgroups (\code{F02M39-41}) can be expanded explicitly. ENV-TECH contains three conditional combinations (\code{code\_type = complex}) that cannot be evaluated from a single code and are skipped by the matcher. Table~\ref{tab:granularity} shows at which level of the hierarchy each scheme defines its codes: ENV-TECH and the IPC Green Inventory are almost entirely subgroup lists, whereas several sector lists work at subclass or main-group level.
+
+\begin{table}[t]
+\centering\small
+\caption{Number of entries by granularity of the code. Class-level entries such as \code{F22} cover all subclasses beginning with the class. Source: \code{data/*/*.csv}.}\label{tab:granularity}
+\resizebox{\textwidth}{!}{\input{tables/granularity}}
+\end{table}
+
+\subsection{Per-scheme construction}
+The repository records how each list was obtained (\code{schemes.json}, \code{scripts/build\_*.py}):
+\begin{itemize}
+  \item ENV-TECH: transcribed from the annex of \citet{hascic2015} (\code{raw/env\_tech.xlsx}, \code{scripts/build\_envtech.py}); two entries missing from the spreadsheet were added. The expanded variant and the IPC Green Inventory are rebuilt from the files of \citet{favot2023} (\code{scripts/build\_envtech\_expanded.py}, \code{scripts/build\_ipc\_gi.py}).
+  \item Y02/Y04S: nine subclasses written by \code{scripts/build\_y02.py}.
+  \item Jee and Srivastav: lists transcribed from Table~E1 of \citet{rozendaal2024} (\code{scripts/build\_jee\_srivastav.py}); grey codes are removed from clean, and patents that are both clean and dirty are excluded in the original analysis.
+  \item Dechezlepr\^etre et al.\ (2013): hand-transcribed from a three-column figure; a printed typo (\code{B06K6}) was corrected to \code{B60K6}.
+  \item Other lists: transcribed from the appendix tables cited in Table~\ref{tab:overview} using the corresponding \code{scripts/build\_*.py}.
+\end{itemize}
+\TODO{Describe the transcription protocol in more detail (double entry? who checked?). The repository documents the scripts but not a formal procedure.}
+
+\subsection{Clean, grey and dirty categories}
+Where the source distinguishes them, the categories are kept as labelled (\code{clean}, \code{grey}, \code{dirty}; Popp et al.\ use \code{fossil}, and one Aghion et al.\ row is \code{other}). Table~\ref{tab:categories} counts entries by category. Figure~\ref{fig:rows} shows the size of each scheme.
+
+\begin{table}[t]
+\centering\small
+\caption{Entries by category for the schemes that carry category labels (Popp et al.'s \emph{fossil} counted as dirty). Source: \code{data/*/*.csv}, column \code{category}.}\label{tab:categories}
+\input{tables/categories}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.85\textwidth]{rows_per_scheme}
+\caption{Number of rows per scheme, split by category where the scheme has one. Source: \code{data/*/*.csv}.}\label{fig:rows}
+\end{figure}
+
+\subsection{``Brown'' (fossil / carbon-intensive) codes}\label{sec:brown}
+The repository does \emph{not} contain a dedicated list labelled ``brown''. It does contain fossil or carbon-intensive technologies under the label \code{dirty} (and \code{fossil} for hydrofracturing in the Popp et al.\ file): the EPO/IEA fossil fuel supply list (\code{data/iea\_epo\_2021/iea\_epo\_2021.csv}, 93 entries, all dirty), the dirty categories of Jee and Srivastav, Aghion et al., Dechezlepr\^etre et al.\ (both papers) and Aghion, B\'enabou, Martin and Roulet, and the hydrofracturing codes of \citet{popp2022}. The repository also contains no brown counterpart to Y02/Y04S, since no such official tagging scheme exists in it. \TODO{Brown codes are planned: define the term (fossil / carbon-intensive technologies), decide the source schemes, and construct a harmonised brown list. Not constructed here.}
