@@ -1,0 +1,41 @@
+\section{Validation}\label{sec:validation}
+
+\subsection{Consistency checks documented in the repository}
+The following checks are recorded in \code{schemes.json} and the README; they are reported here as documented, not re-performed beyond the automated tests.
+\begin{itemize}
+  \item ENV-TECH was compared against the original annex of \citet{hascic2015}: every code token matches except two entries missing from the spreadsheet, which were added. The assignment of each code to a topic was \emph{not} re-verified.
+  \item The transport lists of Jee and Srivastav are consistent with the original lists of \citet{aghion2016}: dirty and grey are identical, and clean differs only because IPC 2019 moved \code{B60L11} to \code{B60L50}--\code{B60L58}.
+  \item The eight dirty manufacturing codes of Jee and Srivastav are identical to those of \citet{dechezlepretre2021}; clean-energy lists are consistent with \citet{popp2022}.
+  \item The IPC Green Inventory of \citet{favot2023} was cross-checked against the list of S.~Chen (\code{github.com/shuangchenfinance/greenpatent}), which expands ranges numerically: 553 codes are common, 661 appear only in the \citet{favot2023} list and 405 only in Chen's. The former is used because it is validated against real IPC symbols in PATSTAT.
+  \item An automated test suite (\code{tests/test\_patentcodes.py}) checks code expansion, covering rules, that every scheme loads, and that codes are well formed.
+\end{itemize}
+\TODO{Independent validation against patent data (e.g.\ share of patents flagged by each scheme and by Y02 in PATSTAT or a patent sample) is not part of the repository; add results only if computed.}
+
+\subsection{Descriptive comparison across schemes}
+Figure~\ref{fig:overlap} compares the schemes at subclass level (Jaccard index of the sets of CPC/IPC subclasses that appear in each list; the Y02/Y04S set is its nine Y-subclasses). Because it is based on subclasses, it ignores differences below that level and is a coarse measure. At the finest level, the expanded ENV-TECH and the IPC Green Inventory share few identical code \emph{strings} (Table~\ref{tab:exact}); this compares notation as well as content, since ENV-TECH contains many CPC codes while the Green Inventory is IPC-based, and should not be read as a measure of conceptual agreement. Figure~\ref{fig:top} shows the composition of the two main hierarchies, and Table~\ref{tab:js} the category-by-sector structure of Jee and Srivastav.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\textwidth]{subclass_overlap}
+\caption{Subclass-level overlap between schemes (Jaccard index). Source: \code{data/*/*.csv}.}\label{fig:overlap}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Exact code-string overlap between expanded ENV-TECH (\code{data/envtech/envtech\_expanded.csv}) and the IPC Green Inventory (\code{data/ipc\_green\_inventory/ipc\_gi.csv}).}\label{tab:exact}
+\input{tables/exact_overlap}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\textwidth]{top_level_composition}
+\caption{Entries per top-level group in the original ENV-TECH file (\code{envtech.csv}) and in the IPC Green Inventory (\code{ipc\_gi.csv}).}\label{fig:top}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Jee and Srivastav lists: entries by category and sector (\code{data/jee\_srivastav/jee\_srivastav.csv}).}\label{tab:js}
+\resizebox{.8\textwidth}{!}{\input{tables/jee_srivastav_matrix}}
+\end{table}
+
+\TODO{Interpretation of the overlap results once the intended message of the paper is fixed.}

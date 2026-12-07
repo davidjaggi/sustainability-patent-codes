@@ -1,0 +1,17 @@
+\section{Usage and examples}\label{sec:usage}
+
+\subsection{Installation and loading}
+The repository is installed with \code{pip install -e .}; the distribution is named \code{sustainability-patent-codes} and the Python import package is \code{patentcodes}. Each scheme loads as a \code{pandas} data frame of strings.
+\begin{verbatim}
+import patentcodes as pc
+js = pc.load("jee_srivastav")
+pc.is_in_scheme("Y02E10/70", js, "clean")   # True
+pc.expand_code("F02M39-41")   # ['F02M39', 'F02M40', 'F02M41']
+\end{verbatim}
+The data are plain CSV files under \code{data/} and can be read from any other environment. Scheme names are listed in \code{patentcodes.SCHEMES}; metadata come from \code{patentcodes.metadata()}.
+
+\subsection{Matching rules}
+\code{covers(scheme\_code, patent\_code, code\_to)} implements the structural rules of Section~\ref{sec:construction}: subclass codes cover the whole subclass, main-group codes cover their subgroups, subgroup codes cover the subgroup and sub-subgroups that extend its digits (\code{Y02E10/70} covers \code{Y02E10/7005}, not the sibling \code{Y02E10/72}), and ranges are inclusive. \code{is\_in\_scheme(code, scheme\_df, category, strict\_low)} applies this to a loaded scheme, optionally restricted to a category. For the EPO/IEA list, the marker \code{/LOW} means ``the class and all its sub-levels''; \code{strict\_low=True} makes codes without the marker match only themselves.
+
+\subsection{Examples}
+\TODO{Add a worked example, e.g.\ flagging a sample of patents under several schemes, only with real data and results. The repository contains no patent-level data, so none is shown here.}

@@ -1,0 +1,15 @@
+\section{Reproducibility and availability}\label{sec:repro}
+
+\paragraph{Repository.} \url{https://github.com/davidjaggi/sustainability-patent-codes}. Code and compilation are released under the MIT licence; the underlying classifications belong to their publishers (OECD, EPO/USPTO, WIPO), and material derived from \citet{favot2023} is CC-BY-4.0 and must be cited as such. The repository contains a \code{CITATION.cff} file. \TODO{Zenodo DOI and release tag for the version described in the paper; the current package version is 0.1.0 (released 2026-11-02 according to \code{CITATION.cff}).}
+
+\paragraph{Regenerating the data tables.} Each CSV under \code{data/} is produced by a script in \code{scripts/} from material in \code{raw/} or from tables embedded in the script, e.g.\
+\begin{verbatim}
+python scripts/build_envtech.py && python scripts/build_jee_srivastav.py \
+    && python scripts/build_y02.py
+pytest
+\end{verbatim}
+\paragraph{Regenerating this paper.} Figures and tables in this paper are produced by \code{paper/scripts/make\_all.py}, which reads the CSV files read-only and writes PDF figures to \code{paper/figures/} and \LaTeX{} tables to \code{paper/tables/}. The generated files are committed so that the paper builds without Python. To rebuild everything:
+\begin{verbatim}
+make -C paper all
+\end{verbatim}
+See \code{paper/README.md} for prerequisites. \TODO{Fix the software versions (Python, pandas, matplotlib) used for the final submission.}
